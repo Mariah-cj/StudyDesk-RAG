@@ -1,0 +1,81 @@
+[project]
+name = "nndl-p2-qa"
+version = "1.0.0"
+description = "基于 RAG 的《信号与系统》考研复习助手（NNDL 课程设计 P2）"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.32,<1.0",
+  "pydantic>=2.9,<3.0",
+  "chromadb>=0.5.20,<1.0",
+  "sentence-transformers>=3.3,<4.0",
+  "transformers>=4.46,<5.0",
+  "accelerate>=1.1,<2.0",
+  "jieba>=0.42.1",
+  "pdfplumber>=0.11,<1.0",
+  "pymupdf>=1.24,<2.0",
+  "numpy>=1.26,<3.0",
+  "scikit-learn>=1.5,<2.0",
+  "matplotlib>=3.9,<4.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.9",
+  "pyright>=1.1.414",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# 低噪声：一条问题一行（path:line:col: CODE message），不打印源码片段
+output-format = "concise"
+# 乙线主干严格检查；以下为历史/丙线代码，按 AGENTS.md 属"只读不改"，不纳入门禁：
+#   archive/       —— 12-10 旧后端（legacy_1210/）、乙线早期 RAG（rag/）、旧结果与旧实验脚本
+#   experiments/ training/ data_collection/ —— 丙（孙）负责的代码与实验脚本
+exclude = [
+  "archive",
+  "project2_qa_system/experiments",
+  "project2_qa_system/training",
+  "project2_qa_system/data_collection",
+  "scripts",
+]
+# 数据/产物/临时区不进静态检查（与 .gitignore 的 data|out|.tmp 口径一致）
+extend-exclude = ["data", "out", ".tmp", ".preview", "models", "孙的交付", "_*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = [
+  "E501",  # 长注释/中文 docstring 不强制折行
+  "B008",  # FastAPI Depends 惯用法
+]
+
+[tool.pytest.ini_options]
+# 默认跳过 slow：日常门禁必须秒级完成，不能每次都起 3B。
+# --maxfail=3：出问题立刻停在第一批，避免刷屏。
+addopts = "-q --tb=short --maxfail=3 -m 'not slow'"
+testpaths = ["project2_qa_system/tests"]
+markers = [
+  "slow: 需要加载真实 3B 模型（占 6.5GB 显存、冷启动约 40s），默认不跑；用 -m slow 单独执行",
+]
+[tool.pyright]
+# 指向项目本地 .venv（勿用全局/conda base）。
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+exclude = [
+  "archive",
+  "_pack",
+  "models",
+  "孙的交付",
+  "**/node_modules",
+  "**/chroma_db",
+  "**/scripts",
+  "**/experiments",
+  "**/training",
+  "**/data_collection",
+  "_*.py",
+]
+# 低噪声：只看错误级，不刷提示；类型检查以 reportMissingImports 归零为准。
+typeCheckingMode = "basic"

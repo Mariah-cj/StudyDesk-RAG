@@ -1,0 +1,10 @@
+{"id":"q1","question":"什么是单位阶跃信号？","expected":["1.2"]}
+{"id":"q2","question":"单位冲激信号有什么性质？","expected":["1.2"]}
+{"id":"q3","question":"线性时不变系统的特性由什么刻画？","expected":["1.4"]}
+{"id":"q4","question":"信号的基本运算有哪些？","expected":["1.3"]}
+{"id":"q5","question":"什么是因果系统和稳定系统？","expected":["1.4"]}
+{"id":"q6","question":"系统按性质可以分为哪几类？","expected":["1.1","1.4"]}
+{"id":"q7","question":"判断系统 y(t)=t*x(t) 是线性系统吗？","expected":["样题"]}
+{"id":"q8","question":"正弦信号的角频率怎么算？","expected":["1.2"]}
+{"id":"q9","question":"什么是离散傅里叶变换？","expected":[]}
+{"id":"q10","question":"信号的频率","expected":["1.2","1.3"]}

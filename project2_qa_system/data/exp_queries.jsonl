@@ -1,0 +1,30 @@
+{"id": "q01", "query": "维纳和香农分别是如何定义信息的", "gold_chapters": ["1"]}
+{"id": "q02", "query": "这门课里“系统”是怎样定义的", "gold_chapters": ["1"]}
+{"id": "q03", "query": "卷积运算在语音信号处理中是怎样应用的", "gold_chapters": ["2"]}
+{"id": "q04", "query": "二维卷积如何用于图像的均值滤波", "gold_chapters": ["2"]}
+{"id": "q05", "query": "Sobel算子是怎样实现图像边缘提取的", "gold_chapters": ["2"]}
+{"id": "q06", "query": "卷积神经网络用于人脸识别的效果如何", "gold_chapters": ["2"]}
+{"id": "q07", "query": "傅里叶级数最初是从哪个物理问题引出的", "gold_chapters": ["3", "4"]}
+{"id": "q08", "query": "狄里赫利关于傅里叶级数收敛的三个条件是什么", "gold_chapters": ["3", "4"]}
+{"id": "q09", "query": "时域和频域之间是什么关系", "gold_chapters": ["4"]}
+{"id": "q10", "query": "多个正弦波叠加起来最终会形成什么波形", "gold_chapters": ["4"]}
+{"id": "q11", "query": "傅里叶级数里的基波和谐波分别指什么", "gold_chapters": ["3", "4"]}
+{"id": "q12", "query": "图像经过低通滤波后能达到什么效果", "gold_chapters": ["4", "5", "6"]}
+{"id": "q13", "query": "图像的高通滤波有什么作用", "gold_chapters": ["4", "5", "6"]}
+{"id": "q14", "query": "中值滤波在图像处理中起什么作用", "gold_chapters": ["5"]}
+{"id": "q15", "query": "理想滤波器为什么无法实现，它有什么缺点", "gold_chapters": ["6"]}
+{"id": "q16", "query": "巴特沃斯低通滤波器的传递函数是什么形式", "gold_chapters": ["4", "5", "6"]}
+{"id": "q17", "query": "二维理想低通滤波器处理图像时会出现什么现象", "gold_chapters": ["6"]}
+{"id": "q18", "query": "正弦载波幅度调制DSB的频谱有什么特点", "gold_chapters": ["5", "7"]}
+{"id": "q19", "query": "同步解调对接收端本地载波有什么要求", "gold_chapters": ["5", "7"]}
+{"id": "q20", "query": "频分复用的基本原理是什么", "gold_chapters": ["4", "5", "7"]}
+{"id": "q21", "query": "跳频技术被哪些通信系统采用", "gold_chapters": ["7"]}
+{"id": "q22", "query": "K-L变换为什么能让截断均方误差最小", "gold_chapters": ["5", "8"]}
+{"id": "q23", "query": "PCA用于人脸识别时识别率能达到多少", "gold_chapters": ["2", "8"]}
+{"id": "q24", "query": "为什么可以用相关矩阵的本征向量作为正交基", "gold_chapters": ["5", "8"]}
+{"id": "q25", "query": "信号的坐标变换如何实现压缩和拉伸", "gold_chapters": ["10"]}
+{"id": "q26", "query": "怎样用拉氏变换求解常微分方程", "gold_chapters": ["10"]}
+{"id": "q27", "query": "Z变换的收敛域和序列的因果性、稳定性有什么关系", "gold_chapters": ["10"]}
+{"id": "q28", "query": "窗函数法设计FIR滤波器时应该怎么选取窗型", "gold_chapters": []}
+{"id": "q29", "query": "锁相环是怎样实现载波同步的", "gold_chapters": []}
+{"id": "q30", "query": "匹配滤波器在白噪声下的最佳接收原理是什么", "gold_chapters": []}

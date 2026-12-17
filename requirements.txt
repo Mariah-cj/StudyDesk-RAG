@@ -1,0 +1,49 @@
+# NNDL P2 智能问答 —— 后端运行依赖（乙线）
+# 环境：CPython 3.12.16 (uv managed) + .venv
+# 安装：uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+#
+# torch / torchvision 的 +cu121 轮子不在 PyPI 上，靠下面这行 extra-index-url 提供；
+# 不要去掉它，否则会解析失败（或退化成 CPU 版 torch）。
+--extra-index-url https://download.pytorch.org/whl/cu121
+#
+# ⚠ 本包不需要 autoawq：AWQ 4bit 反量化已在 backend/dequant_awq.py 内联为纯 torch 实现。
+#   不要 pip install autoawq —— 它依赖 triton（无 win_amd64 轮子）在 Windows+CPython3.12 装不上，
+#   且依赖声明里的 torch 无上限，装上会把 torch 强降到 2.3.1。
+#
+# ⚠ 版本锁定原因（改了会崩，详见 AGENTS.md §5）：
+#   transformers 4.51.3 —— 4.57 移除了 PytorchGELUTanh，加载 Qwen2 会报错
+#   tokenizers 0.21.4   —— 与 transformers 4.51.3 配套
+#   accelerate 1.4.0    —— 1.16 要求 torch>=2.6，会与 2.5.0 冲突
+
+# --- 推理与模型 ---
+torch==2.5.0+cu121
+torchvision==0.20.0+cu121
+transformers==4.51.3
+tokenizers==0.21.4
+accelerate==1.4.0
+safetensors
+
+# --- 检索 ---
+sentence-transformers==3.4.1
+chromadb==0.6.3
+jieba==0.42.1
+scikit-learn==1.10.0
+scipy==1.18.1
+numpy==2.5.5
+
+# --- Web 服务 ---
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+
+# --- 资料处理与实验 ---
+pdfplumber==0.11.11
+pymupdf==1.28.2
+datasets==3.6.0
+peft==0.22.0
+matplotlib==3.11.2
+pandas==3.1.2
+
+# --- 质量门禁 ---
+ruff==0.17.7
+pytest==9.2.0

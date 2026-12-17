@@ -1,0 +1,12 @@
+# pyright 类型检查基线（既有技术债，逐条锁定，只许减不许增）
+# 格式：相对路径|规则|当前错误数。新增条目或计数上涨 => verify.ps1 判定失败。
+# 更新基线（仅在你确实修好/确认新增项可接受时）：pwsh -NoProfile -File .\scripts\verify.ps1 -UpdateTypeBaseline
+# 生成时间：2026-12-15  总计 32 errors
+project2_qa_system\backend\api_llm.py|reportGeneralTypeIssues|1
+project2_qa_system\backend\llm.py|reportArgumentType|4
+project2_qa_system\backend\llm.py|reportOptionalCall|3
+project2_qa_system\backend\llm.py|reportOptionalMemberAccess|9
+project2_qa_system\backend\llm.py|reportPrivateImportUsage|3
+project2_qa_system\backend\retriever.py|reportArgumentType|7
+project2_qa_system\backend\retriever.py|reportOptionalMemberAccess|1
+project2_qa_system\backend\retriever.py|reportOptionalSubscript|4
